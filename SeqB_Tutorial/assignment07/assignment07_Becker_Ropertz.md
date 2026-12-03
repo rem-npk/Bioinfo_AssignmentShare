@@ -39,7 +39,7 @@ $2654435761 \mod 64 = 49 \Rightarrow \text{ the hash is } 49 \cdot \mod 64$
 | GTC   | CTG -> GAC         | GAC       | 33  | 1617 | 17            |
 for s = 4, \{4, 12, 17, 42\} identical to the output of our program
 ```java 
-//Output for task 1
+//Output for 'java Mash_Becker_Ropertz 3 4 test' after task 1
 ash k=3 s=4 genomes=2
 Sketches (the five smallest values):
 A            4 values: 4 12 17 42
@@ -58,14 +58,70 @@ B            0,0000 0,0000
 
 ### 2 The Jaccard index and the Mash distance
 
-a)
-
+a) Code written by Claude
 
 b)
+by hand for test:
+S(A) = \{4, 12, 17, 42\}
+S(B) = \{4, 8, 12, 16\}
+
+$S(A\cap B) = \{4, 8, 12, 16\}$
+
+$\hat{J}(A,B) = \frac{|{4, 12}|}{|4,8,12,16|} = \frac{2}{4}= 0.5$ 
+
+$D_{mash}(A,B) = -\frac{1}{k} log \frac{2\hat{J}(A,B)}{1 + \hat{J}(A,B)} = - \frac{1}{3} log\frac{2\cdot 0.5}{1 + 0.5} = 0.1352$
+```java
+//Output for 'java Mash_Becker_Ropertz 3 4 test' after task 2
+Mash k=3 s=4 genomes=2
+Sketches (the five smallest values):
+A            4 values: 4 12 17 42
+B            4 values: 4 8 12 16
+Shared values of the merged sketches:
+A                 -      2
+B                 2      -
+Mash distances:
+2
+A            0,0000 0,1352
+B            0,1352 0,0000
+```
+
+$\Rightarrow$ so the mash distance by hand and by our program are the same.
 
 ### 3 A tree of six mitochondrial genomes
 
 a)
+```java
+//Output for 'java Mash_Becker_Ropertz 11 1000 genome' after task 2
+Mash k=11 s=1000 genomes=6
+Sketches (the five smallest values):
+bonobo       1000 values: 166 276 332 504 624
+chimpanzee   1000 values: 332 352 504 736 748
+gorilla      1000 values: 93 172 332 624 736
+human        1000 values: 109 700 736 748 1105
+mouse        1000 values: 0 109 208 436 736
+orangutan    1000 values: 18 72 86 104 288
+Shared values of the merged sketches:
+bonobo            -    509    215    251     41    141
+chimpanzee      509      -    197    248     39    126
+gorilla         215    197      -    209     41    124
+human           251    248    209      -     49    145
+mouse            41     39     41     49      -     34
+orangutan       141    126    124    145     34      -
+Mash distances:
+6
+bonobo       0,0000 0,0358 0,0944 0,0830 0,2310 0,1271
+chimpanzee   0,0358 0,0000 0,1010 0,0839 0,2354 0,1361
+gorilla      0,0944 0,1010 0,0000 0,0966 0,2310 0,1374
+human        0,0830 0,0839 0,0966 0,0000 0,2155 0,1248
+mouse        0,2310 0,2354 0,2310 0,2155 0,0000 0,2474
+orangutan    0,1271 0,1361 0,1374 0,1248 0,2474 0,0000
+```
+
+The right k-value depends on the size of the genome. For n approx. 
+$$
+k = log_a \frac{n(1-q)}{q}\\
+q = \frac{n}{(n+4^k)} \\
+$$
 
 b)
 

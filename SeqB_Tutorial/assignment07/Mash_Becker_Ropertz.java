@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.SortedSet;
 import java.util.TreeSet;
-
+//Our Code was written by Claude
 /**
  * Mash sketches, the estimate of the Jaccard index and the Mash distance
  * Sequence Bioinformatics, WS 2026/27, Assignment 7
@@ -168,7 +168,21 @@ public class Mash_Becker_Ropertz {
 	 */
 	public static int countShared(int s, SortedSet<Long> sketchA, SortedSet<Long> sketchB) {
 		// todo (Task 2): please implement
-		return 0;
+		// merged sketch: the s smallest values of both sketches together
+		var merged = new TreeSet<Long>(sketchA);
+		merged.addAll(sketchB);
+
+		var count = 0;
+		var seen = 0;
+		for (var value : merged) {
+			if (seen == s)
+				break;
+			seen++;
+			// count the value only if it occurs in both sketches
+			if (sketchA.contains(value) && sketchB.contains(value))
+				count++;
+		}
+		return count;
 	}
 
 	/**
@@ -180,7 +194,10 @@ public class Mash_Becker_Ropertz {
 	 */
 	public static double computeMashDistance(int k, double jaccard) {
 		// todo (Task 2): please implement
-		return 0.0;
+		if (jaccard == 0)
+			return 1;
+		// D = -1/k * ln(2J / (1 + J)); adding 0.0 avoids printing -0.0000 when J = 1
+		return -Math.log(2 * jaccard / (1 + jaccard)) / k + 0.0;
 	}
 
 	// reading FastA; please don't change anything below here

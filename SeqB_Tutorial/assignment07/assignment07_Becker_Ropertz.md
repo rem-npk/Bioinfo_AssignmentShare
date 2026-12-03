@@ -53,9 +53,6 @@ A            0,0000 0,0000
 B            0,0000 0,0000
 ```
 
-
-
-
 ### 2 The Jaccard index and the Mash distance
 
 a) Code written by Claude
@@ -117,16 +114,52 @@ mouse        0,2310 0,2354 0,2310 0,2155 0,0000 0,2474
 orangutan    0,1271 0,1361 0,1374 0,1248 0,2474 0,0000
 ```
 
-The right k-value depends on the size of the genome. For n approx. 
+The right k-value depends on the size of the genome. For n approx. 16500
 $$
 k = log_a \frac{n(1-q)}{q}\\
 q = \frac{n}{(n+4^k)} \\
+q_{11} = \frac{16500}{(16500 + 4^{11})}= 0.0039\\
+q_{10} = \frac{16500}{16500 + 4^{10}} = 0.015
 $$
+So for k = 11 a random k-mer hits the genome with probability of about 0.4 %. At k = 10 it is a probability of 1.5 %, many shared k-mers would be chance matches. For a larger k, more k-mers are destroyed by a single mutation, so the Jaccard index of related genomes drops and the estimate becomes less sensitive. So k = 11 is roughly the smallest k for which chance matches are negligible.
 
 b)
 
-c)
+![mash_genomes_NJ_tree.png](mash_genomes_NJ_tree.png)
+==🔴Theoretical questions==
 
+c)
+```java
+//Output for 'java Mashed_Becker_Ropertz 11 100 genomes'
+Mash k=11 s=100 genomes=6
+Sketches (the five smallest values):
+bonobo       100 values: 166 276 332 504 624
+chimpanzee   100 values: 332 352 504 736 748
+gorilla      100 values: 93 172 332 624 736
+human        100 values: 109 700 736 748 1105
+mouse        100 values: 0 109 208 436 736
+orangutan    100 values: 18 72 86 104 288
+Shared values of the merged sketches:
+bonobo            -     50     26     27      5     15
+chimpanzee       50      -     19     28      3     14
+gorilla          26     19      -     19      4     15
+human            27     28     19      -      6     17
+mouse             5      3      4      6      -      4
+orangutan        15     14     15     17      4      -
+Mash distances:
+6
+bonobo       0,0000 0,0369 0,0805 0,0777 0,2138 0,1222
+chimpanzee   0,0369 0,0000 0,1038 0,0752 0,2585 0,1276
+gorilla      0,0805 0,1038 0,0000 0,1038 0,2332 0,1222
+human        0,0777 0,0752 0,1038 0,0000 0,1980 0,1123
+mouse        0,2138 0,2585 0,2332 0,1980 0,0000 0,2332
+orangutan    0,1222 0,1276 0,1222 0,1123 0,2332 0,0000
+```
+
+For s=100 NJ with SplitsTree:
+
+![mash_genomes_NJ_s_100.png](mash_genomes_NJ_s_100.png)
+The number of shared values for s = 100 is roughly 1/10 as for s = 1000. ==🔴TREE Comparison==
 ## Part B: Sketches and distances by hand
 
 ### 4 A sketch by hand
@@ -147,7 +180,8 @@ a) + b)
 | GTA  | 341  | 313  | GCA  | 321  | 313  |
 | TAA  | 411  | 341  | CAA  | 211  | 321  |
 | AAG  | 113  | 411  | AAG  | 113  | 423  |
-$J(x,y) = \frac{|H(x) \cap H(y)|}{|H(x) \cup H(y)|} = \frac{3}{7}$ 
+
+$J(x,y) = \frac{|H(x) \cap H(y)| } {|H(x) \cup H(y)|} = \frac{3}{7}$
 
 $S(x \cup y) = \{113, 123, 132, 134\}$ 
 

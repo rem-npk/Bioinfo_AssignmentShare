@@ -11,9 +11,9 @@ import java.util.TreeSet;
  * Sequence Bioinformatics, WS 2026/27, Assignment 7
  * YOUR NAME(S)
  *
- * Usage: java Mash_YOUR_NAME k s directory-of-FastA-files
+ * Usage: java Mash_Becker_Ropertz k s directory-of-FastA-files
  */
-public class Mash_YOUR_NAME {
+public class Mash_Becker_Ropertz {
 	public static void main(String[] args) throws IOException {
 		if (args.length != 3)
 			throw new IOException("Usage: Mash_YOUR_NAME k s directory-of-FastA-files");
@@ -104,6 +104,19 @@ public class Mash_YOUR_NAME {
 	public static String computeReverseComplement(String dna) {
 		var buf = new StringBuilder();
 		// todo (Task 1): please implement
+		for (var i = dna.length() - 1; i >= 0; i--) {
+			var c = dna.charAt(i);
+			if (c == 'A')
+				buf.append('T');
+			else if (c == 'C')
+				buf.append('G');
+			else if (c == 'G')
+				buf.append('C');
+			else if (c == 'T')
+				buf.append('A');
+			else
+				buf.append(c);
+		}
 		return buf.toString();
 	}
 
@@ -120,6 +133,26 @@ public class Mash_YOUR_NAME {
 	public static SortedSet<Long> computeSketch(int k, int s, String genome) {
 		var sketch = new TreeSet<Long>();
 		// todo (Task 1): please implement, using hash() and computeReverseComplement()
+		for (var i = 0; i + k <= genome.length(); i++) {
+			var kmer = genome.substring(i, i + k);
+
+			var valid = true;
+			for (var j = 0; j < k; j++) {
+				if ("ACGT".indexOf(kmer.charAt(j)) == -1)
+					valid = false;
+			}
+			if (!valid)
+				continue;
+
+			var reverse = computeReverseComplement(kmer);
+			var canonical = kmer;
+			if (reverse.compareTo(kmer) < 0)
+				canonical = reverse;
+
+			sketch.add(hash(canonical));
+			if (sketch.size() > s)
+				sketch.remove(sketch.last());
+		}
 		return sketch;
 	}
 

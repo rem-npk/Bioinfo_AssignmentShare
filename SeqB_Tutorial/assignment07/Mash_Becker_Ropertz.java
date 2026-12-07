@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.SortedSet;
 import java.util.TreeSet;
-//Our Code was written by Claude
+//Code for task one and two was written by Claude
 /**
  * Mash sketches, the estimate of the Jaccard index and the Mash distance
  * Sequence Bioinformatics, WS 2026/27, Assignment 7

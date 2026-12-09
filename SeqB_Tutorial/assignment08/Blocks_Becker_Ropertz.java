@@ -2,17 +2,16 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-
+// Code by Claude
 /**
  * Breakpoint analysis and refinement of locally collinear blocks (Algorithms 14.2 and 14.3)
  * Sequence Bioinformatics, WS 2026/27, Assignment 8
- * YOUR NAME(S)
+ * Becker_Ropertz (S)
  *
- * Usage: java Blocks_YOUR_NAME anchors-file w
+ * Usage: java Blocks_Becker_Ropertz anchors-file w
  */
-public class Blocks_YOUR_NAME {
+public class Blocks_Becker_Ropertz {
 	/**
 	 * an anchor (a multi-MUM): its number, its length and its position in every genome;
 	 * pos[0] is the position in G1 and is positive, a negative pos[i] means the reverse strand of genome i+1
@@ -22,7 +21,7 @@ public class Blocks_YOUR_NAME {
 
 	public static void main(String[] args) throws IOException {
 		if (args.length != 2)
-			throw new IOException("Usage: Blocks_YOUR_NAME anchors-file w");
+			throw new IOException("Usage: Blocks_Becker_Ropertz anchors-file w");
 		var anchors = loadAnchors(Path.of(args[0]));
 		var w = Integer.parseInt(args[1]); // minimum weight of a block
 		// don't change anything above here (except for adding your name)
@@ -49,7 +48,55 @@ public class Blocks_YOUR_NAME {
 	 */
 	public static List<List<Anchor>> computeBlocks(List<Anchor> anchors) {
 		var blocks = new ArrayList<List<Anchor>>();
-		// todo: implement (Task 3)
+		var n = anchors.size();
+		if (n == 0)
+			return blocks; // nothing left, so there are no blocks
+
+		var numGenomes = anchors.get(0).pos().length;
+
+		// Step 1: for every genome g, compute the rank of every anchor in the order of that genome.
+		// The sign of a position only gives the strand, so we compare the absolute values.
+		// rank[g][j] = place of anchor j (index in the G1 order) in genome g, counting from 0
+		var rank = new int[numGenomes][n];
+		for (var g = 0; g < numGenomes; g++) {
+			for (var j = 0; j < n; j++) {
+				// the rank of anchor j = the number of anchors that lie before it in genome g
+				var count = 0;
+				for (var i = 0; i < n; i++)
+					if (Math.abs(anchors.get(i).pos()[g]) < Math.abs(anchors.get(j).pos()[g]))
+						count++;
+				rank[g][j] = count;
+			}
+		}
+
+		// Step 2: go through the anchors in the order of G1 and open a new block
+		// whenever there is a breakpoint between anchor j-1 and anchor j
+		var current = new ArrayList<Anchor>();
+		current.add(anchors.get(0));
+		for (var j = 1; j < n; j++) {
+			var breakpoint = false;
+			for (var g = 1; g < numGenomes; g++) {
+				var prevForward = anchors.get(j - 1).pos()[g] > 0;
+				var thisForward = anchors.get(j).pos()[g] > 0;
+				if (prevForward != thisForward) {
+					breakpoint = true; // the orientation changes
+				} else if (prevForward) {
+					// both on the forward strand: j must come directly after j-1 in genome g
+					if (rank[g][j] != rank[g][j - 1] + 1)
+						breakpoint = true;
+				} else {
+					// both on the reverse strand: j must come directly before j-1 in genome g
+					if (rank[g][j] != rank[g][j - 1] - 1)
+						breakpoint = true;
+				}
+			}
+			if (breakpoint) {
+				blocks.add(current); // close the block and start a new one
+				current = new ArrayList<>();
+			}
+			current.add(anchors.get(j));
+		}
+		blocks.add(current); // the last block
 		return blocks;
 	}
 
@@ -63,8 +110,22 @@ public class Blocks_YOUR_NAME {
 	 */
 	public static List<Anchor> refine(List<Anchor> anchors, int w) {
 		var kept = new ArrayList<>(anchors);
-		// todo: implement (Task 3); use computeBlocks() and weight()
-		return kept;
+		while (true) {
+				var blocks = computeBlocks(kept);
+
+				// find the lightest block; "<" (not "<=") keeps the first one if several are lightest
+				List<Anchor> lightest = null;
+				for (var block : blocks)
+					if (lightest == null || weight(block) < weight(lightest))
+						lightest = block;
+
+				// stop if nothing is left or if even the lightest block is heavy enough
+				if (lightest == null || weight(lightest) >= w)
+					break;
+
+				kept.removeAll(lightest); // remove all anchors of the lightest block, then recompute
+			}
+			return kept;
 	}
 
 	/**

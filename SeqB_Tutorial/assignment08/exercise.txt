@@ -1,0 +1,12 @@
+# The eight anchors of Exercise 14.7 of the handout, on three genomes.
+# One anchor per line: its length, then its position in G1, G2 and G3.
+# A negative position: the anchor lies on the reverse strand of that genome.
+# The anchors are sorted by their position in G1 and numbered 1, 2, ... in this order.
+300 100 150 120
+250 600 700 650
+400 1200 -2600 1300
+350 1900 -1900 2000
+500 2500 -1300 3200
+200 3300 3400 3900
+40 3800 3900 2700
+450 4200 4300 4400

@@ -215,26 +215,63 @@ block 20: weight 78013, anchors 117 118 119
 
 Claude:
 A breakpoint arises between two neighboring anchors whenever some genome has them non-adjacent or in a different orientation. A single short or misplaced anchor x between two anchors A and B therefore causes breakpoints on both sides, so A, x and B become three separate blocks. Once x is removed, A and B are adjacent and consistent in all genomes again and merge into one block, so one removal can reduce the number of blocks by two. This repeats along the genomes, so removing only a few light anchors merges many small blocks into long ones. Only the real rearrangements remain as breakpoints, since their blocks are heavy and are not removed.
+<div style="page-break-after: always;"></div>
 
 ### 4 Overlap, layout and consensus by hand
 
 a)
 
-   $f_3 = GGACGCAG$
-	  $f_5 = CGCAGGCG$
-		$f_1 = CAGGCGAT$
-		    $f_4 = GCGATGTG$
-				  $f_2 = TGTGTCTA$
+$f_3 = GGACGCAG$ 
+
+$f_5 = CGCAGGCG$
+
+$f_1 = CAGGCGAT$
+
+$f_4 = GCGATGTG$
+
+$f_2 = TGTGTCTA$
+
+| Overlapping reads | Overlaps | Length |
+| ----------------- | -------- | ------ |
+| $f_3$ and $f_5$   | CGCAG    | 5      |
+| $f_5$ and $f_1$   | CAGGCG   | 6      |
+| $f_1$ and $f_4$   | GCGAT    | 5      |
+| $f_4$ and $f_2$   | TGTG     | 4      |
+| $f_3$ and $f_1$   | CAG      | 3      |
+| $f_5$ and $f_4$   | GCG      | 3      |
 
 
 ```mermaid
 flowchart LR
+  A --> |"3"| C
   A["GGACGCAG"] -->|" 5 "| B["CGCAGGCG "]
+  
+  B --> |"3"| D
   B -->|" 6 "| C["CAGGCGAT"]
   C --> |"5 "| D["GCGATGTG"]
   D --> |"4"| E["TGTGTCTA"]
   
 ```
 
+
 b)
 
+edge u $\rightarrow$ w is implied if there is a path u $\rightarrow$ v $\rightarrow$ w with two other edges.
+Is consistent when: $overlap(u,v) + overlap(v,w) - length(v) = overlap(u,w)$ 
+
+edge $f_3 \rightarrow f_1$ is implied by $f_3 \rightarrow f_5$ and $f_5 \rightarrow f_1$, so $f_3 \rightarrow f_1$ is removed  
+
+edge $f_5 \rightarrow f_4$ is implied by $f_5 \rightarrow f_1$ and $f_1 \rightarrow f_4$, so $f_5 \rightarrow f_4$ is removed
+
+path remaining: $f_3 \rightarrow f_5 \rightarrow f_1 \rightarrow f_4 \rightarrow f_2$
+
+```
+f3  GGACGCAG
+f5     CGCAGGCG
+f1       CAGGCGAT
+f4          GCGATGTG
+f2              TGTGTCTA
+```
+
+
+contig = GGACGCAGGCGATGTGTCTA

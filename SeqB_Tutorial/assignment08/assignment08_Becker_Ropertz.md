@@ -85,6 +85,7 @@ $G_1$ is divided into five blocks:
 | 3      | 3, 4    | 600     |
 | 4      | 5       | 30      |
 | 5      | 6       | 500     |
+<div style="page-break-after: always;"></div>
 
 **refined anchors with w = 200:**
 
@@ -211,7 +212,29 @@ block 18: weight 64977, anchors 113
 block 19: weight 69709, anchors 114
 block 20: weight 78013, anchors 117 118 119
 ```
+
 Claude:
 A breakpoint arises between two neighboring anchors whenever some genome has them non-adjacent or in a different orientation. A single short or misplaced anchor x between two anchors A and B therefore causes breakpoints on both sides, so A, x and B become three separate blocks. Once x is removed, A and B are adjacent and consistent in all genomes again and merge into one block, so one removal can reduce the number of blocks by two. This repeats along the genomes, so removing only a few light anchors merges many small blocks into long ones. Only the real rearrangements remain as breakpoints, since their blocks are heavy and are not removed.
 
 ### 4 Overlap, layout and consensus by hand
+
+a)
+
+   $f_3 = GGACGCAG$
+	  $f_5 = CGCAGGCG$
+		$f_1 = CAGGCGAT$
+		    $f_4 = GCGATGTG$
+				  $f_2 = TGTGTCTA$
+
+
+```mermaid
+flowchart LR
+  A["GGACGCAG"] -->|" 5 "| B["CGCAGGCG "]
+  B -->|" 6 "| C["CAGGCGAT"]
+  C --> |"5 "| D["GCGATGTG"]
+  D --> |"4"| E["TGTGTCTA"]
+  
+```
+
+b)
+

@@ -16,9 +16,9 @@ $\hat{J} = \frac{4}{6} = \frac{2}{3}$
 
 identity of the mapping = $1 - D_{mash}$
 
-$D_{mash} = -\frac{1}{k} \log \frac{2\hat{J}}{1+\hat{J}}$ 
+$D_{mash} = -\frac{1}{k} \ln \frac{2\hat{J}}{1+\hat{J}}$ 
 
-$D_{mash} = -\frac{1}{16} \log\frac{2\cdot \frac{2}{3}}{1+\frac{2}{3}} \approx 0.0139$
+$D_{mash} = -\frac{1}{16} \ln\frac{2\cdot \frac{2}{3}}{1+\frac{2}{3}} \approx 0.0139$
 
 identity of the mapping =$1 - 0.0139 = 0.9861 = 98.6 \%$ 
 
@@ -27,11 +27,11 @@ $\epsilon = 80 \%$, k = 16, s = 200
 
 $D_{mash} = 1 - \epsilon = 1 - 0.8 = 0.2$
 
-$D_{mash} = -\frac{1}{k} \log \frac{2\hat{J}}{1+\hat{J}}$ 
+$D_{mash} = -\frac{1}{k} \ln \frac{2\hat{J}}{1+\hat{J}}$ 
 
-$0.2 = -\frac{1}{16} \log \frac{2\cdot\frac{x}{200}}{1+\frac{x}{200}}$ 
+$0.2 = -\frac{1}{16} \ln \frac{2\cdot\frac{x}{200}}{1+\frac{x}{200}}$ 
 
-$-3.2 =\log\frac{\frac{x}{100}}{1+\frac{x}{200}}$ 
+$-3.2 =\ln\frac{\frac{x}{100}}{1+\frac{x}{200}}$ 
 
 $e^{-3.2} = \frac{\frac{x}{100}}{1+\frac{x}{200}}$ 
 
